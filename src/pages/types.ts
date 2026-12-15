@@ -1,0 +1,50 @@
+// The shape of every shop's content. A shop's version must fill in every field that has no "?".
+// If something required is missing or misspelled, the build stops with an error that names it.
+
+export type DayKey = "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun";
+
+// Opening and closing time in 24-hour "HH:MM" form, or null when the shop is closed that day.
+export type DayHours = [open: string, close: string] | null;
+
+export type IconName = "phone" | "pin" | "clock" | "walk" | "card" | "people" | "camera" | "scissors";
+
+export interface Shop {
+  demo: boolean;                     // true shows a "made-up business" note in the footer
+  name: string;
+  established?: string;              // year, shown under the name
+  tagline: string;                   // the big headline on the home page
+  intro: string;                     // one or two sentences under the headline
+  phone: { display: string; tel: string };
+  address: { street: string; city: string; state: string; zip: string; parking?: string };
+  timeZone: string;                  // the shop's time zone, so "Open now" is right for every visitor
+  hours: Record<DayKey, DayHours>;
+  facts: { icon: IconName; text: string }[];   // short facts in the strip under the banner
+  payments: string;                  // shown in the footer
+  social: { label: string; url: string }[];
+  about: { heading: string; paragraphs: string[] };
+}
+
+export interface Service {
+  name: string;
+  price: string;
+  note?: string;
+}
+
+export interface ServiceGroup {
+  title: string;
+  items: Service[];
+}
+
+export interface Barber {
+  name: string;                      // first name only is fine
+  specialty: string;
+  days: string;
+}
+
+// Until a real photo is added, every photo is a labeled placeholder that says what belongs there.
+export type PhotoShape = "square" | "wide" | "portrait";
+
+export interface Photo {
+  description: string;               // what the photo shows; also read aloud by screen readers
+  shape: PhotoShape;
+}
