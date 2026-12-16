@@ -1,0 +1,55 @@
+---
+// /privacy/ : what the site does and doesn't collect. Keep it true: update it whenever a feature
+// that talks to another company is added (for example a map or a booking widget).
+import PageHead from "../components/PageHead.astro";
+import Base from "../layouts/Base.astro";
+import { shop } from "../content/shop";
+
+const lastUpdated = "December 15, 2026";
+---
+<Base title="Privacy" description={`How the ${shop.name} website handles your information.`}>
+  <PageHead eyebrow="Privacy" title="Privacy" intro={`Last updated ${lastUpdated}`} />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="text">
+        <h2>The short version</h2>
+        <p>
+          This website doesn't use cookies, ads or tracking, and it doesn't ask you for any personal information.
+        </p>
+
+        <h2>What our web host sees</h2>
+        <p>
+          The site is hosted by Cloudflare. Like any web host, Cloudflare handles basic technical details, such as
+          your IP address and browser type, to deliver the pages and protect the site from attacks.
+        </p>
+
+        <h2>Links to other sites</h2>
+        <p>
+          Links like "Get directions" and our social media pages take you to other companies' websites and apps,
+          such as Google Maps. Their own privacy policies apply there.
+        </p>
+
+        <h2>Questions</h2>
+        <p>
+          Call us at <a href={`tel:${shop.phone.tel}`}>{shop.phone.display}</a> or stop by the shop.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .text {
+    max-width: 760px;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    margin: 36px 0 10px;
+  }
+
+  h2:first-child {
+    margin-top: 0;
+  }
+</style>

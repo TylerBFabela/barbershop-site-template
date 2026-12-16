@@ -1,0 +1,26 @@
+---
+// /services/ : every service and price, grouped.
+import Icon from "../components/Icon.astro";
+import PageHead from "../components/PageHead.astro";
+import PriceList from "../components/PriceList.astro";
+import Base from "../layouts/Base.astro";
+import { serviceGroups, servicesNote } from "../content/services";
+import { shop } from "../content/shop";
+---
+<Base
+  title="Services & prices"
+  description={`Haircuts, fades, beard trims and hot-towel shaves at ${shop.name} in ${shop.address.city}. See every price.`}
+>
+  <PageHead eyebrow="Services" title="Services & prices" intro={servicesNote} />
+
+  <section class="section">
+    <div class="wrap">
+      {serviceGroups.map((group) => <PriceList group={group} />)}
+
+      <div class="callout">
+        <p>No appointment needed. Walk in, or call ahead to check the wait.</p>
+        <a class="btn btn-primary" href={`tel:${shop.phone.tel}`}><Icon name="phone" />{shop.phone.display}</a>
+      </div>
+    </div>
+  </section>
+</Base>

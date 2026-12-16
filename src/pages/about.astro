@@ -1,0 +1,74 @@
+---
+// /about/ : the shop's story and the barbers.
+import PageHead from "../components/PageHead.astro";
+import Placeholder from "../components/Placeholder.astro";
+import Base from "../layouts/Base.astro";
+import { shop } from "../content/shop";
+import { team } from "../content/team";
+---
+<Base title="About" description={`The story of ${shop.name} and the barbers who work there.`}>
+  <PageHead eyebrow="About" title={shop.about.heading} />
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="story">
+        {shop.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <Placeholder description="Inside the shop on a normal day" />
+    </div>
+  </section>
+
+  {
+    team.length > 0 && (
+      <section class="section section-alt">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">The team</p>
+            <h2>Meet the barbers</h2>
+          </div>
+          <ul class="team">
+            {team.map((barber) => (
+              <li>
+                <Placeholder description={`${barber.name} at work`} shape="portrait" />
+                <h3>{barber.name}</h3>
+                <p>{barber.specialty}</p>
+                <p class="muted">{barber.days}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .story p {
+    font-size: 1.15rem;
+  }
+
+  .team {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  h3 {
+    font-size: 1.35rem;
+    margin: 16px 0 4px;
+  }
+
+  .team p {
+    margin: 0;
+  }
+
+  @media (max-width: 860px) {
+    .team {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 14px;
+    }
+  }
+</style>

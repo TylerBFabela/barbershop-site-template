@@ -1,0 +1,62 @@
+---
+// /location/ : hours, address, parking and directions.
+import HoursTable from "../components/HoursTable.astro";
+import Icon from "../components/Icon.astro";
+import OpenStatus from "../components/OpenStatus.astro";
+import PageHead from "../components/PageHead.astro";
+import Placeholder from "../components/Placeholder.astro";
+import Base from "../layouts/Base.astro";
+import { shop } from "../content/shop";
+import { directionsUrl, oneLineAddress } from "../lib/hours";
+---
+<Base
+  title="Hours & location"
+  description={`Opening hours and directions for ${shop.name}, ${oneLineAddress(shop.address)}.`}
+>
+  <PageHead eyebrow="Location" title="Hours & directions" intro={oneLineAddress(shop.address)} />
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2 id="hours">Hours</h2>
+        <div class="status"><OpenStatus /></div>
+        <HoursTable />
+
+        <h2 class="next">Address</h2>
+        <address>
+          {shop.address.street}<br />
+          {shop.address.city}, {shop.address.state} {shop.address.zip}
+        </address>
+        {shop.address.parking && <p class="muted">{shop.address.parking}</p>}
+
+        <div class="actions">
+          <a class="btn btn-primary" href={directionsUrl(shop.address)}><Icon name="pin" />Get directions</a>
+          <a class="btn btn-outline" href={`tel:${shop.phone.tel}`}><Icon name="phone" />{shop.phone.display}</a>
+        </div>
+      </div>
+      <Placeholder description="The front of the shop from the street, so people recognize it" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  .status {
+    margin: 14px 0 6px;
+  }
+
+  .next {
+    margin-top: 40px;
+  }
+
+  address {
+    margin: 12px 0 8px;
+  }
+
+  .actions {
+    margin-top: 24px;
+  }
+</style>

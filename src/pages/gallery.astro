@@ -1,0 +1,52 @@
+---
+// /gallery/ : a grid of photos of the shop's work.
+import PageHead from "../components/PageHead.astro";
+import Placeholder from "../components/Placeholder.astro";
+import Base from "../layouts/Base.astro";
+import { galleryPhotos } from "../content/gallery";
+import { shop } from "../content/shop";
+---
+<Base title="Gallery" description={`Recent haircuts, fades and shaves from ${shop.name} in ${shop.address.city}.`}>
+  <PageHead eyebrow="Gallery" title="Recent work" intro="Cuts, fades and shaves from our chairs." />
+
+  <section class="section">
+    <div class="wrap">
+      <ul class="gallery">
+        {
+          galleryPhotos.map((photo) => (
+            <li>
+              <Placeholder description={photo.description} shape={photo.shape} />
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="callout">
+        <p>Like what you see? Walk in any time we're open.</p>
+        <a class="btn btn-primary" href="/location/">Hours & directions</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (max-width: 860px) {
+    .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .gallery :global(.text) {
+      font-size: 0.85rem;
+    }
+  }
+</style>

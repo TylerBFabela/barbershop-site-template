@@ -1,0 +1,81 @@
+---
+// One group of the price list, like "Haircuts", with a dotted line between each name and its price.
+import type { ServiceGroup } from "../types";
+
+interface Props {
+  group: ServiceGroup;
+}
+
+const { group } = Astro.props;
+---
+<div class="group">
+  <h2>{group.title}</h2>
+  <ul class="prices">
+    {
+      group.items.map((item) => (
+        <li class="price">
+          <span class="name">{item.name}</span>
+          <span class="leader" aria-hidden="true" />
+          <span class="amount">{item.price}</span>
+          {item.note && <span class="note">{item.note}</span>}
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .group + .group {
+    margin-top: 44px;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+  }
+
+  .prices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 64px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .price {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    align-items: baseline;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .name,
+  .amount {
+    font-weight: 700;
+  }
+
+  .amount {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .leader {
+    border-bottom: 1px dotted #c4c9c3;
+    transform: translateY(-4px);
+  }
+
+  .note {
+    grid-column: 1 / -1;
+    margin-top: -8px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 860px) {
+    .prices {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
