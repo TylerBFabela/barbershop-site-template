@@ -22,6 +22,14 @@ export interface Shop {
   payments: string;                  // shown in the footer
   social: { label: string; url: string }[];
   about: { heading: string; paragraphs: string[] };
+  notice?: Notice;                   // optional bar above the header; leave it out and there's no bar
+}
+
+// A short, temporary message shown in a thin bar at the top of every page.
+export interface Notice {
+  text: string;                            // one short sentence
+  link?: { label: string; href: string };  // optional link after the text
+  showUntil?: string;                      // "YYYY-MM-DD": the last day to show it, in the shop's time zone
 }
 
 export interface Service {

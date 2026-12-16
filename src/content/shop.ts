@@ -44,4 +44,16 @@ export const shop: Shop = {
       "We keep things simple: walk in, take a seat, and get a good haircut at a fair price.",
     ],
   },
+
+  // The thin bar above the header, for temporary news. Delete this whole block to turn it off.
+  // With showUntil, the bar hides itself after that day. Example for the holidays:
+  //   notice: {
+  //     text: "Closed Dec 25 and Jan 1. Regular hours the rest of the holidays.",
+  //     link: { label: "See hours", href: "/location/#hours" },
+  //     showUntil: "2027-01-01",
+  //   },
+  notice: {
+    text: "Now hiring: an experienced barber, full or part time.",
+    link: { label: "Stop by the shop", href: "/location/" },
+  },
 };

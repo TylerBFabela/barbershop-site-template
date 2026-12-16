@@ -1,0 +1,73 @@
+---
+// A thin bar above the header for temporary news, like holiday hours.
+// It appears only when shop.ts has a notice, and hides itself after the notice's showUntil date.
+import { shop } from "../content/shop";
+import { noticeExpired } from "../lib/notice";
+
+const notice = shop.notice;
+// Skip it entirely if the date had already passed when the site was built
+const show = notice !== undefined && !noticeExpired(notice.showUntil, shop.timeZone);
+---
+{
+  show && notice && (
+    <aside
+      class="notice"
+      aria-label="Shop notice"
+      data-notice
+      data-show-until={notice.showUntil}
+      data-time-zone={shop.timeZone}
+    >
+      <p class="wrap">
+        <span>{notice.text}</span>
+        {notice.link && <a href={notice.link.href}>{notice.link.label} →</a>}
+      </p>
+    </aside>
+  )
+}
+
+<script>
+  // The site is only rebuilt when something is pushed, so the browser also checks the date
+  // and hides a notice whose last day has passed.
+  import { noticeExpired } from "../lib/notice";
+
+  for (const bar of document.querySelectorAll<HTMLElement>("[data-notice]")) {
+    if (noticeExpired(bar.dataset.showUntil, bar.dataset.timeZone ?? "UTC")) bar.hidden = true;
+  }
+</script>
+
+<style>
+  .notice {
+    background: var(--notice-bg);
+    color: var(--notice-ink);
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+
+  .notice[hidden] {
+    display: none;
+  }
+
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 14px;
+    margin: 0 auto;
+    padding-top: 9px;
+    padding-bottom: 9px;
+    text-align: center;
+  }
+
+  a {
+    font-weight: 700;
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  a:focus-visible {
+    outline-color: var(--notice-ink);
+  }
+</style>

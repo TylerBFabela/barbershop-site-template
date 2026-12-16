@@ -16,6 +16,7 @@ with labeled placeholders where the photos go.
 | To change | Edit |
 |---|---|
 | Name, phone, address, hours, about text | `src/content/shop.ts` |
+| Notice bar above the header (holiday hours, news) | `notice` in `src/content/shop.ts` |
 | Services and prices | `src/content/services.ts` |
 | Gallery photos | `src/content/gallery.ts` |
 | Barbers | `src/content/team.ts` |

@@ -17,6 +17,8 @@
   --footer-muted: #8f948f;
   --open: #2f7a4b;             /* the "Open now" dot */
   --closed: #8b9098;           /* the "Closed now" dot */
+  --notice-bg: var(--accent);  /* the optional bar above the header */
+  --notice-ink: #ffffff;
 
   /* Photo placeholders */
   --placeholder-a: #eceeea;
