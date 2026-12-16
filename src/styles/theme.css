@@ -33,7 +33,7 @@
   --radius: 8px;
   --wrap: 1160px;              /* widest the content gets on big screens */
   --header-height: 88px;
-  --banner-height: clamp(320px, 42vh, 400px);
+  --banner-height: clamp(400px, 64vh, 600px);   /* home page banner: never under 400px or over 600px */
 }
 
 @media (max-width: 860px) {
