@@ -1,0 +1,51 @@
+---
+// The opening hours as a table. Days with the same hours share a row ("Monday – Friday").
+// A small script highlights today's row in the browser.
+import { shop } from "../content/shop";
+import { groupedHours } from "../lib/hours";
+
+const rows = groupedHours(shop.hours);
+---
+<table class="hours-table" data-hours-table data-time-zone={shop.timeZone}>
+  <caption class="visually-hidden">Opening hours</caption>
+  <tbody>
+    {
+      rows.map((row) => (
+        <tr data-days={row.days.join(" ")}>
+          <th scope="row">{row.label}</th>
+          <td>{row.time}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<script>
+  import "../scripts/today";
+</script>
+
+<style>
+  .hours-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    font-weight: 400;
+  }
+
+  td {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  tr.today th,
+  tr.today td {
+    font-weight: 700;
+    color: var(--accent);
+  }
+</style>

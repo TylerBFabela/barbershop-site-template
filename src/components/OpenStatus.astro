@@ -1,0 +1,60 @@
+---
+// "Open now · until 7 pm". The build can't know the time a visitor opens the page,
+// so it writes a safe sentence first, and a small script swaps in the live status.
+import Icon from "./Icon.astro";
+import { shop } from "../content/shop";
+import { daysOpenText } from "../lib/hours";
+---
+<p class="open-status" data-open-status data-hours={JSON.stringify(shop.hours)} data-time-zone={shop.timeZone}>
+  <Icon name="clock" />
+  <span class="dot" aria-hidden="true"></span>
+  <span class="status-text">{daysOpenText(shop.hours)}</span>
+</p>
+
+<script>
+  import "../scripts/today";
+</script>
+
+<style>
+  .open-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .open-status :global(svg) {
+    width: 22px;
+    height: 22px;
+    color: var(--accent);
+    flex: none;
+  }
+
+  .dot {
+    display: none;
+    width: 10px;
+    height: 10px;
+    margin: 0 6px;
+    border-radius: 50%;
+    flex: none;
+  }
+
+  /* Once the script has worked out the status, show a colored dot instead of the clock */
+  [data-state] :global(svg) {
+    display: none;
+  }
+
+  [data-state] .dot {
+    display: block;
+  }
+
+  [data-state="open"] .dot {
+    background: var(--open);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--open) 20%, transparent);
+  }
+
+  [data-state="closed"] .dot {
+    background: var(--closed);
+  }
+</style>

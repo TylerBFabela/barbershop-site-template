@@ -1,9 +1,134 @@
 ---
-// The home page, for now. The next commit replaces this with the real home page.
+// The home page: banner, quick facts, links to the other pages, then hours and address.
+import Banner from "../components/Banner.astro";
+import FactsStrip from "../components/FactsStrip.astro";
+import HoursTable from "../components/HoursTable.astro";
+import Icon from "../components/Icon.astro";
+import Placeholder from "../components/Placeholder.astro";
 import Base from "../layouts/Base.astro";
-import PageHead from "../components/PageHead.astro";
 import { shop } from "../content/shop";
+import { daysOpenText, directionsUrl, oneLineAddress } from "../lib/hours";
+
+// Three cards that lead to the other pages. The whole card is one link.
+const cards = [
+  {
+    href: "/services/",
+    title: "Services & prices",
+    text: "Haircuts, fades, beard trims and hot-towel shaves, with every price listed.",
+    more: "See all prices",
+    photo: "A barber giving a haircut, seen from the side",
+  },
+  {
+    href: "/gallery/",
+    title: "Gallery",
+    text: "Recent cuts from our chairs.",
+    more: "See the gallery",
+    photo: "A fresh fade, close-up",
+  },
+  {
+    href: "/about/",
+    title: "About us",
+    text: "Meet the barbers and hear how the shop got started.",
+    more: "Meet the team",
+    photo: "The barbers together in front of their chairs",
+  },
+];
 ---
 <Base>
-  <PageHead eyebrow={shop.name} title="Website coming soon" intro={shop.intro} />
+  <Banner />
+  <FactsStrip />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">At the shop</p>
+        <h2>Everything you need, in one visit</h2>
+      </div>
+      <div class="cards">
+        {
+          cards.map((card) => (
+            <a class="card" href={card.href}>
+              <Placeholder description={card.photo} decorative />
+              <div class="card-body">
+                <h3>{card.title}</h3>
+                <p>{card.text}</p>
+                <span class="more">{card.more} →</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Hours & location</p>
+        <h2>{daysOpenText(shop.hours)}</h2>
+        <address>{oneLineAddress(shop.address)}</address>
+        <HoursTable />
+        <div class="actions">
+          <a class="btn btn-primary" href={directionsUrl(shop.address)}><Icon name="pin" />Get directions</a>
+          <a class="btn btn-outline" href="/location/">Parking and more</a>
+        </div>
+      </div>
+      <Placeholder description="The front of the shop from the street, so people recognize it" />
+    </div>
+  </section>
 </Base>
+
+<style>
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    display: block;
+    text-decoration: none;
+    background: var(--page);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .card :global(.placeholder) {
+    border-radius: 0;
+  }
+
+  .card-body {
+    padding: 20px 22px 22px;
+  }
+
+  h3 {
+    font-size: 1.35rem;
+    margin-bottom: 6px;
+  }
+
+  .card-body p {
+    margin: 0 0 12px;
+    color: var(--muted);
+  }
+
+  /* The whole card is a link, so it's allowed to react when the mouse is over it */
+  .card:hover .more {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  address {
+    margin: 14px 0 18px;
+  }
+
+  .actions {
+    margin-top: 26px;
+  }
+
+  @media (max-width: 860px) {
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

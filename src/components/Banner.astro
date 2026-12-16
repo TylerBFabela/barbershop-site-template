@@ -1,0 +1,116 @@
+---
+// The full-width banner at the top of the home page: a photo with the headline and two buttons on top.
+// Until a real photo is added, a dark labeled background stands in for it.
+import Icon from "./Icon.astro";
+import { shop } from "../content/shop";
+import { directionsUrl } from "../lib/hours";
+
+const photoNeeded = "Wide shot of the inside of the shop, chairs and mirrors";
+---
+<section class="banner">
+  <div class="photo" data-placeholder></div>
+  <div class="wrap content">
+    <p class="eyebrow">Walk-ins welcome · {shop.address.city}, {shop.address.state}</p>
+    <h1>{shop.tagline}</h1>
+    <p class="intro">{shop.intro}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href={`tel:${shop.phone.tel}`}><Icon name="phone" />Call the shop</a>
+      <a class="btn btn-outline" href={directionsUrl(shop.address)}><Icon name="pin" />Get directions</a>
+    </div>
+  </div>
+  <p class="photo-label">Photo needed: {photoNeeded}</p>
+</section>
+
+<style>
+  .banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: var(--banner-height);
+    padding: 44px 0;
+    color: #fff;
+    overflow: hidden;
+    background: #2a2e2c;
+  }
+
+  /* Stand-in for the photo. A real photo goes here and the dark shading below keeps the text readable. */
+  .photo {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(135deg, #343937 0 18px, #2e3331 18px 36px);
+  }
+
+  .banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(12, 14, 16, 0.8), rgba(12, 14, 16, 0.45) 55%, rgba(12, 14, 16, 0.15));
+  }
+
+  .content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+  }
+
+  .eyebrow {
+    color: #eef3ef;
+  }
+
+  h1 {
+    font-size: 3.2rem;
+    max-width: 15em;
+    margin-bottom: 14px;
+  }
+
+  .intro {
+    font-size: 1.2rem;
+    color: #e7e9e6;
+    max-width: 32em;
+    margin: 0 0 26px;
+  }
+
+  .photo-label {
+    position: absolute;
+    right: 16px;
+    bottom: 12px;
+    z-index: 1;
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  @media (max-width: 860px) {
+    .banner {
+      min-height: 0;
+      align-items: flex-end;
+      padding: 64px 0 30px;
+    }
+
+    .banner::after {
+      background: linear-gradient(0deg, rgba(12, 14, 16, 0.85), rgba(12, 14, 16, 0.5) 60%, rgba(12, 14, 16, 0.3));
+    }
+
+    h1 {
+      font-size: 2.3rem;
+    }
+
+    .intro {
+      font-size: 1.05rem;
+    }
+
+    .actions :global(.btn) {
+      padding: 11px 15px;
+    }
+
+    .photo-label {
+      top: 14px;
+      left: 18px;
+      right: 18px;
+      bottom: auto;
+    }
+  }
+</style>

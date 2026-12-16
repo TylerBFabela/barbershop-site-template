@@ -1,0 +1,77 @@
+---
+// The thin strip under the banner: open-now status, then the shop's short facts.
+import Icon from "./Icon.astro";
+import OpenStatus from "./OpenStatus.astro";
+import { shop } from "../content/shop";
+---
+<section class="facts" aria-label="Quick facts">
+  <ul class="wrap">
+    <li class="status"><OpenStatus /></li>
+    {
+      shop.facts.map((fact) => (
+        <li>
+          <Icon name={fact.icon} />
+          {fact.text}
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .facts {
+    border-bottom: 1px solid var(--line);
+  }
+
+  ul {
+    display: flex;
+    list-style: none;
+    margin: 0 auto;
+  }
+
+  li {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 0;
+    font-weight: 600;
+  }
+
+  li + li {
+    border-left: 1px solid var(--line);
+    padding-left: 24px;
+  }
+
+  /* The open-now line is the longest, so it gets a wider column */
+  .status {
+    flex: 1.6;
+  }
+
+  li > :global(svg) {
+    width: 22px;
+    height: 22px;
+    color: var(--accent);
+    flex: none;
+  }
+
+  @media (max-width: 860px) {
+    ul {
+      flex-wrap: wrap;
+    }
+
+    li {
+      flex: 1 1 50%;
+      padding: 12px 0;
+    }
+
+    li + li {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .status {
+      flex-basis: 100%;
+    }
+  }
+</style>

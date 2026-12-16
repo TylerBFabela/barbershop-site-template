@@ -1,0 +1,70 @@
+---
+// A striped box that stands in for a photo and says what photo belongs there.
+// The data-placeholder mark lets a later check list every photo that's still missing.
+import Icon from "./Icon.astro";
+import type { PhotoShape } from "../types";
+
+interface Props {
+  description: string;   // what the real photo should show
+  shape?: PhotoShape;
+  decorative?: boolean;  // true when the text next to it already says everything (screen readers skip it)
+}
+
+const { description, shape = "wide", decorative = false } = Astro.props;
+---
+<div
+  class:list={["placeholder", shape]}
+  role={decorative ? undefined : "img"}
+  aria-label={decorative ? undefined : `Photo placeholder: ${description}`}
+  aria-hidden={decorative ? "true" : undefined}
+  data-placeholder
+>
+  <Icon name="camera" />
+  <span class="label">Photo needed</span>
+  <span class="text">{description}</span>
+</div>
+
+<style>
+  .placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 16px;
+    text-align: center;
+    color: var(--placeholder-ink);
+    background: repeating-linear-gradient(135deg, var(--placeholder-a) 0 14px, var(--placeholder-b) 14px 28px);
+    border-radius: var(--radius);
+  }
+
+  .wide {
+    aspect-ratio: 3 / 2;
+  }
+
+  .square {
+    aspect-ratio: 1;
+  }
+
+  .portrait {
+    aspect-ratio: 4 / 5;
+  }
+
+  .placeholder :global(svg) {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 4px;
+  }
+
+  .label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .text {
+    font-size: 0.95rem;
+    max-width: 22em;
+  }
+</style>
