@@ -1,4 +1,4 @@
-import type { ServiceGroup } from "../pages/types";
+import type { ServiceGroup } from "../types";
 
 // The price list, in groups. Prices are text so they can say "from $18" or "$15+" when needed.
 export const serviceGroups: ServiceGroup[] = [
