@@ -1,0 +1,53 @@
+---
+// The short title band at the top of every page except Home. No big photo, so the content starts right away.
+interface Props {
+  eyebrow: string;   // small word above the title, like "Services"
+  title: string;
+  intro?: string;
+}
+
+const { eyebrow, title, intro } = Astro.props;
+---
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{title}</h1>
+    {intro && <p class="intro">{intro}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-head {
+    background: var(--alt);
+    padding: 56px 0 44px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  h1 {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+  }
+
+  .intro {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.15rem;
+    max-width: 36em;
+  }
+
+  /* Buttons placed inside the title band, like on the "Page not found" page */
+  .page-head :global(.actions) {
+    margin-top: 24px;
+  }
+
+  @media (max-width: 860px) {
+    .page-head {
+      padding: 36px 0 28px;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+    }
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+// On phones only: a bar fixed to the bottom of the screen with the three things people want most.
+import Icon from "./Icon.astro";
+import { shop } from "../content/shop";
+import { directionsUrl } from "../lib/hours";
+---
+<nav class="action-bar" aria-label="Quick actions">
+  <a href={`tel:${shop.phone.tel}`}><Icon name="phone" />Call</a>
+  <a href={directionsUrl(shop.address)}><Icon name="pin" />Directions</a>
+  <a href="/location/#hours"><Icon name="clock" />Hours</a>
+</nav>
+
+<style>
+  .action-bar {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    .action-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      background: var(--page);
+      border-top: 1px solid var(--line);
+      padding-bottom: env(safe-area-inset-bottom); /* stays above the iPhone home bar */
+    }
+
+    a {
+      text-decoration: none;
+      text-align: center;
+      padding: 10px 0 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    a + a {
+      border-left: 1px solid var(--line);
+    }
+
+    a :global(svg) {
+      width: 22px;
+      height: 22px;
+      margin: 0 auto 3px;
+    }
+  }
+</style>

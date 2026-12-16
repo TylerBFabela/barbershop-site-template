@@ -1,21 +1,9 @@
 ---
-// The part between the two "---" lines runs when the site is built, not in the visitor's browser.
-const shopName = "Demo Barber Co.";
-const year = new Date().getFullYear();
+// The home page, for now. The next commit replaces this with the real home page.
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import { shop } from "../content/shop";
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>{shopName} | Coming soon</title>
-  </head>
-  <body>
-    <main>
-      <h1>{shopName}</h1>
-      <p>Our website is on its way. This is the starting point of a barbershop website template.</p>
-    </main>
-    <footer>© {year} {shopName}</footer>
-  </body>
-</html>
+<Base>
+  <PageHead eyebrow={shop.name} title="Website coming soon" intro={shop.intro} />
+</Base>

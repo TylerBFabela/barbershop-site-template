@@ -1,0 +1,146 @@
+---
+// The dark band at the bottom of every page: how to reach the shop, hours, and links to every page.
+import Logo from "./Logo.astro";
+import { menu } from "../content/menu";
+import { shop } from "../content/shop";
+import { directionsUrl, groupedHours } from "../lib/hours";
+
+const year = new Date().getFullYear(); // the year the site was last built
+const pages = menu.filter((item) => item.href !== "/");
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div class="brand">
+        <Logo />
+        <p>{shop.facts.map((fact) => fact.text).join(" · ")}</p>
+        {
+          shop.social.length > 0 && (
+            <ul class="social">
+              {shop.social.map((link) => (
+                <li>
+                  <a href={link.url}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+
+      <div>
+        <h2>Visit</h2>
+        <address>
+          {shop.address.street}<br />
+          {shop.address.city}, {shop.address.state} {shop.address.zip}
+        </address>
+        <ul>
+          <li><a href={`tel:${shop.phone.tel}`}>{shop.phone.display}</a></li>
+          <li><a href={directionsUrl(shop.address)}>Get directions</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Hours</h2>
+        <ul>
+          {groupedHours(shop.hours).map((row) => <li>{row.short} {row.time}</li>)}
+        </ul>
+      </div>
+
+      <div>
+        <h2>Pages</h2>
+        <ul>
+          {pages.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          <li><a href="/privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="legal">
+      <span>
+        © {year} {shop.name}
+        {shop.demo && " · Demo site: a made-up business used to show a website template"}
+      </span>
+      <span>{shop.payments}</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    --logo-sub-color: var(--footer-muted);
+    background: var(--footer);
+    color: var(--footer-ink);
+    padding: 60px 0 26px;
+    font-size: 0.97rem;
+  }
+
+  .cols {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 1fr;
+    gap: 40px;
+  }
+
+  h2 {
+    font: 700 0.78rem/1.2 var(--text-font);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--footer-muted);
+    margin-bottom: 14px;
+  }
+
+  .brand p {
+    margin: 16px 0 12px;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  li {
+    margin: 6px 0;
+  }
+
+  address {
+    margin-bottom: 6px;
+  }
+
+  .social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .legal {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    border-top: 1px solid #2d3034;
+    margin-top: 44px;
+    padding-top: 18px;
+    color: var(--footer-muted);
+    font-size: 0.88rem;
+  }
+
+  @media (max-width: 860px) {
+    .cols {
+      grid-template-columns: 1fr 1fr;
+      gap: 32px 24px;
+    }
+
+    .brand {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

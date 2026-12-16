@@ -1,0 +1,40 @@
+---
+// The shop's name as a logo. It always links to the home page.
+// A shop with a logo image can swap the text for an <img> here, in one place.
+import { shop } from "../content/shop";
+
+const subline = [shop.established && `Est. ${shop.established}`, shop.address.city].filter(Boolean).join(" · ");
+---
+<a class="logo" href="/" aria-label={`${shop.name}, home page`}>
+  <span class="logo-name">{shop.name}</span>
+  <span class="logo-sub">{subline}</span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    flex-direction: column;
+    line-height: 1;
+    text-decoration: none;
+  }
+
+  .logo-name {
+    font: 600 1.6rem/1 var(--heading-font);
+    letter-spacing: 0.01em;
+  }
+
+  .logo-sub {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--logo-sub-color, var(--muted)); /* the footer sets a lighter color on its dark background */
+    margin-top: 6px;
+  }
+
+  @media (max-width: 860px) {
+    .logo-name {
+      font-size: 1.3rem;
+    }
+  }
+</style>

@@ -1,4 +1,4 @@
-import type { Shop } from "../types";
+import type { Shop } from "../pages/types";
 
 // Everything visitors read about the shop. For a real shop, replace every demo value and set demo to false.
 export const shop: Shop = {

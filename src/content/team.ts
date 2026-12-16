@@ -1,4 +1,4 @@
-import type { Barber } from "../types";
+import type { Barber } from "../pages/types";
 
 // The barbers shown on the About page. First names are enough; only list people who agree to appear.
 export const team: Barber[] = [

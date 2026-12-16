@@ -1,0 +1,62 @@
+---
+// The frame around every page: the <head> details, header, footer and phone action bar.
+// A page fills in the middle through <slot />.
+
+// Fonts are bundled with the site instead of loaded from Google, so visitors' browsers
+// never contact another company just to show text.
+import "@fontsource/source-sans-3/latin-400.css";
+import "@fontsource/source-sans-3/latin-600.css";
+import "@fontsource/source-sans-3/latin-700.css";
+import "@fontsource/source-serif-4/latin-600.css";
+import "../styles/theme.css";
+import "../styles/global.css";
+
+import ActionBar from "../components/ActionBar.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { shop } from "../content/shop";
+
+interface Props {
+  title?: string;        // the page's name; the home page leaves it out
+  description?: string;  // the line search engines and link previews show
+  noindex?: boolean;     // true keeps a page out of search results
+}
+
+const { title, description = shop.intro, noindex = false } = Astro.props;
+
+const fullTitle = title
+  ? `${title} | ${shop.name}`
+  : `${shop.name} | Barbershop in ${shop.address.city}, ${shop.address.state}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// The demo shop is made up, so search engines are asked not to list it as a real business.
+const hideFromSearch = noindex || shop.demo;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {hideFromSearch && <meta name="robots" content="noindex" />}
+
+    {/* How the page looks when the link is shared in a text or on social media */}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={shop.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <ActionBar />
+  </body>
+</html>

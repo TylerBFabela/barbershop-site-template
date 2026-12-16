@@ -1,0 +1,41 @@
+/* The look of the site in one place. A shop's copy mostly changes this file:
+   its colors, its two fonts, and a few sizes. Every other style uses these names. */
+:root {
+  /* Accent: buttons, links and highlights */
+  --accent: #1f5a46;
+  --accent-dark: #174536;      /* buttons when the mouse is over them */
+  --accent-soft: #e7f0ec;      /* light background behind callouts */
+
+  /* Page colors */
+  --page: #ffffff;
+  --alt: #f5f6f4;              /* background of every other section */
+  --ink: #16181b;              /* main text */
+  --muted: #5b616b;            /* secondary text */
+  --line: #e2e5e1;             /* thin borders and dividers */
+  --footer: #16181b;
+  --footer-ink: #d9dbd8;
+  --footer-muted: #8f948f;
+  --open: #2f7a4b;             /* the "Open now" dot */
+  --closed: #8b9098;           /* the "Closed now" dot */
+
+  /* Photo placeholders */
+  --placeholder-a: #eceeea;
+  --placeholder-b: #e5e8e3;
+  --placeholder-ink: #5a615c;
+
+  /* Fonts: a clean sans-serif for text, a serif only for headings */
+  --text-font: "Source Sans 3", system-ui, sans-serif;
+  --heading-font: "Source Serif 4", Georgia, serif;
+
+  /* Shape and size */
+  --radius: 8px;
+  --wrap: 1160px;              /* widest the content gets on big screens */
+  --header-height: 88px;
+  --banner-height: clamp(320px, 42vh, 400px);
+}
+
+@media (max-width: 860px) {
+  :root {
+    --header-height: 70px;
+  }
+}

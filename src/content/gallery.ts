@@ -1,4 +1,4 @@
-import type { Photo } from "../types";
+import type { Photo } from "../pages/types";
 
 // The Gallery page. Each entry is a placeholder until a real photo replaces it.
 // Get permission from anyone recognizable in a photo, and remove location data before adding it.

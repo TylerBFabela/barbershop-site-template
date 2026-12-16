@@ -1,0 +1,244 @@
+/* Styles shared by every page. Colors, fonts and sizes come from theme.css.
+   Styles that belong to one building block live inside that component's file instead. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--header-height) + 16px); /* so "#hours" links don't hide under the header */
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;               /* with main's flex: 1 below, keeps the footer at the bottom on short pages */
+  flex-direction: column;
+  background: var(--page);
+  color: var(--ink);
+  font: 18px/1.6 var(--text-font);
+  -webkit-text-size-adjust: 100%;
+}
+
+main {
+  flex: 1;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--heading-font);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  margin: 0;
+}
+
+h2 {
+  font-size: 2.1rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+/* Keyboard users see a clear outline on whatever they're on */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Lets keyboard and screen-reader users jump past the menu */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 100;
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Hidden on screen but still read aloud by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Layout helpers ---- */
+
+.wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.section {
+  padding: 80px 0;
+}
+
+.section-alt {
+  background: var(--alt);
+}
+
+.eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 12px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.section-head {
+  margin-bottom: 32px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+/* ---- Buttons: only things you can click change when the mouse is over them ---- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font: 700 1rem/1.2 var(--text-font);
+  padding: 12px 22px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-dark);
+}
+
+.btn-outline {
+  border-color: currentColor;
+}
+
+.btn-outline:hover {
+  background: rgba(127, 127, 127, 0.12);
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* A text link that leads somewhere, like "See all prices →" */
+.more {
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a.more:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* A soft box with one message and one button */
+.callout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+  padding: 26px 30px;
+  margin-top: 48px;
+}
+
+.callout p {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+address {
+  font-style: normal;
+}
+
+@media (max-width: 860px) {
+  body {
+    font-size: 17px;
+    padding-bottom: 72px; /* room for the bar of Call / Directions / Hours buttons */
+  }
+
+  .wrap {
+    padding: 0 18px;
+  }
+
+  .section {
+    padding: 52px 0;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .callout {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+  }
+}
+
+/* People who turn off animations in their device settings get none */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
