@@ -1,25 +1,49 @@
 ---
-// /gallery/ : a grid of photos of the shop's work.
+// /gallery/ : photos of the shop's work, grouped by style.
 import PageHead from "../components/PageHead.astro";
 import Placeholder from "../components/Placeholder.astro";
 import Base from "../layouts/Base.astro";
-import { galleryPhotos } from "../content/gallery";
+import { galleryGroups } from "../content/gallery";
 import { shop } from "../content/shop";
+
+// If the social links in shop.ts include Instagram, link to it under the photos
+const instagram = shop.social.find((link) => link.label.toLowerCase().includes("instagram"));
 ---
 <Base title="Gallery" description={`Recent haircuts, fades and shaves from ${shop.name} in ${shop.address.city}.`}>
   <PageHead eyebrow="Gallery" title="Recent work" intro="Cuts, fades and shaves from our chairs." />
 
   <section class="section">
     <div class="wrap">
-      <ul class="gallery">
-        {
-          galleryPhotos.map((photo) => (
-            <li>
-              <Placeholder description={photo.description} shape={photo.shape} />
-            </li>
-          ))
-        }
-      </ul>
+      {
+        galleryGroups.map((group) => (
+          <div class="group">
+            <h2>{group.title}</h2>
+            <ul class="gallery">
+              {group.photos.map((photo) => (
+                <li>
+                  <figure>
+                    <Placeholder description={photo.description} shape={photo.shape} />
+                    {photo.caption && (
+                      <figcaption>
+                        {photo.caption}
+                        {photo.barber && <span class="muted"> · {photo.barber}</span>}
+                      </figcaption>
+                    )}
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+
+      {
+        instagram && (
+          <p class="more-photos">
+            <a class="more" href={instagram.url}>More photos on Instagram →</a>
+          </p>
+        )
+      }
 
       <div class="callout">
         <p>Like what you see? Walk in any time we're open.</p>
@@ -30,6 +54,15 @@ import { shop } from "../content/shop";
 </Base>
 
 <style>
+  .group + .group {
+    margin-top: 48px;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+    margin-bottom: 16px;
+  }
+
   .gallery {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -37,6 +70,23 @@ import { shop } from "../content/shop";
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  figcaption {
+    margin-top: 8px;
+    font-weight: 600;
+  }
+
+  figcaption .muted {
+    font-weight: 400;
+  }
+
+  .more-photos {
+    margin: 40px 0 0;
   }
 
   @media (max-width: 860px) {

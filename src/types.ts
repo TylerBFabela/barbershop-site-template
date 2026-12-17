@@ -19,7 +19,8 @@ export interface Shop {
   timeZone: string;                  // the shop's time zone, so "Open now" is right for every visitor
   hours: Record<DayKey, DayHours>;
   facts: { icon: IconName; text: string }[];   // short facts in the strip under the banner
-  payments: string;                  // shown in the footer
+  payments: string;                  // shown in the footer and on the Services page
+  paymentNote?: string;              // optional line under it on the Services page, like how tips work
   social: { label: string; url: string }[];
   about: { heading: string; paragraphs: string[] };
   notice?: Notice;                   // optional bar above the header; leave it out and there's no bar
@@ -46,7 +47,9 @@ export interface ServiceGroup {
 export interface Barber {
   name: string;                      // first name only is fine
   specialty: string;
-  days: string;
+  days?: string;                     // usual days, like "Monday to Friday". Leave it out if it changes week to week
+  since?: string;                    // the year they started cutting hair, like "2009"
+  languages?: string;                // like "English and Spanish"
 }
 
 // Until a real photo is added, every photo is a labeled placeholder that says what belongs there.
@@ -55,4 +58,12 @@ export type PhotoShape = "square" | "wide" | "portrait";
 export interface Photo {
   description: string;               // what the photo shows; also read aloud by screen readers
   shape: PhotoShape;
+  caption?: string;                  // short label under the photo, like "Skin fade"
+  barber?: string;                   // who did the cut, shown after the caption
+}
+
+// A group of photos on the Gallery page, like "Fades & tapers"
+export interface PhotoGroup {
+  title: string;
+  photos: Photo[];
 }
