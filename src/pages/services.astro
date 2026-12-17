@@ -1,9 +1,10 @@
 ---
-// /services/ : every service and price, grouped.
+// /services/ : every service and price, grouped, then how to pay and the products the shop sells.
 import Icon from "../components/Icon.astro";
 import PageHead from "../components/PageHead.astro";
 import PriceList from "../components/PriceList.astro";
 import Base from "../layouts/Base.astro";
+import { products } from "../content/products";
 import { serviceGroups, servicesNote } from "../content/services";
 import { shop } from "../content/shop";
 ---
@@ -17,10 +18,51 @@ import { shop } from "../content/shop";
     <div class="wrap">
       {serviceGroups.map((group) => <PriceList group={group} />)}
 
+      <div class="paying">
+        <h2>Paying</h2>
+        <p>{shop.payments}</p>
+        {shop.paymentNote && <p class="muted">{shop.paymentNote}</p>}
+      </div>
+
       <div class="callout">
         <p>No appointment needed. Walk in, or call ahead to check the wait.</p>
         <a class="btn btn-primary" href={`tel:${shop.phone.tel}`}><Icon name="phone" />{shop.phone.display}</a>
       </div>
     </div>
   </section>
+
+  {
+    products.length > 0 && (
+      <section class="section section-alt">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Products</p>
+            <h2>Products at the shop</h2>
+            <p class="muted">The same products we use in the chair, sold at the front counter. Ask your barber which one suits your hair.</p>
+          </div>
+          <PriceList group={{ title: "Products at the shop", items: products }} showTitle={false} />
+        </div>
+      </section>
+    )
+  }
 </Base>
+
+<style>
+  .paying {
+    margin-top: 44px;
+  }
+
+  .paying h2 {
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+  }
+
+  .paying p {
+    margin: 0 0 4px;
+  }
+
+  .section-head .muted {
+    margin: 10px 0 0;
+    max-width: 36em;
+  }
+</style>

@@ -4,12 +4,13 @@ import type { ServiceGroup } from "../types";
 
 interface Props {
   group: ServiceGroup;
+  showTitle?: boolean;   // false when the page already has a heading right above the list
 }
 
-const { group } = Astro.props;
+const { group, showTitle = true } = Astro.props;
 ---
 <div class="group">
-  <h2>{group.title}</h2>
+  {showTitle && <h2>{group.title}</h2>}
   <ul class="prices">
     {
       group.items.map((item) => (
