@@ -1,24 +1,55 @@
 ---
 // The opening hours as a table. Days with the same hours share a row ("Monday – Friday").
-// A small script highlights today's row in the browser.
+// Upcoming holidays get a second small table under it. A small script highlights today's row
+// in the browser and hides holidays once they've passed.
 import { shop } from "../content/shop";
-import { groupedHours } from "../lib/hours";
+import { formatDate, formatDay, groupedHours } from "../lib/hours";
+import { todayAt } from "../lib/notice";
 
 const rows = groupedHours(shop.hours);
+
+// Holidays still to come when the site is built, soonest first
+const today = todayAt(shop.timeZone);
+const holidays = (shop.holidays ?? [])
+  .filter((day) => day.date >= today)
+  .sort((a, b) => a.date.localeCompare(b.date));
 ---
-<table class="hours-table" data-hours-table data-time-zone={shop.timeZone}>
-  <caption class="visually-hidden">Opening hours</caption>
-  <tbody>
-    {
-      rows.map((row) => (
-        <tr data-days={row.days.join(" ")}>
-          <th scope="row">{row.label}</th>
-          <td>{row.time}</td>
-        </tr>
-      ))
-    }
-  </tbody>
-</table>
+<div class="hours" data-hours-table data-time-zone={shop.timeZone}>
+  <table class="hours-table">
+    <caption class="visually-hidden">Opening hours</caption>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr data-days={row.days.join(" ")}>
+            <th scope="row">{row.label}</th>
+            <td>{row.time}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  {
+    holidays.length > 0 && (
+      <div class="holidays" data-holiday-list>
+        <h3>Holiday hours</h3>
+        <table class="hours-table">
+          <caption class="visually-hidden">Holiday hours</caption>
+          <tbody>
+            {holidays.map((day) => (
+              <tr data-date={day.date}>
+                <th scope="row">
+                  {formatDate(day.date)} <span class="name">· {day.name}</span>
+                </th>
+                <td>{formatDay(day.hours)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )
+  }
+</div>
 
 <script>
   import "../scripts/today";
@@ -43,9 +74,19 @@ const rows = groupedHours(shop.hours);
     font-variant-numeric: tabular-nums;
   }
 
+  .name {
+    color: var(--muted);
+  }
+
   tr.today th,
-  tr.today td {
+  tr.today td,
+  tr.today .name {
     font-weight: 700;
     color: var(--accent);
+  }
+
+  h3 {
+    font-size: 1.2rem;
+    margin: 28px 0 4px;
   }
 </style>

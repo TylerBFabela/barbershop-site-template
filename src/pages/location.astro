@@ -1,11 +1,12 @@
 ---
-// /location/ : hours, address, parking and directions.
+// /location/ : hours, holiday hours, address, parking and directions, then answers to common questions.
 import HoursTable from "../components/HoursTable.astro";
 import Icon from "../components/Icon.astro";
 import OpenStatus from "../components/OpenStatus.astro";
 import PageHead from "../components/PageHead.astro";
 import Placeholder from "../components/Placeholder.astro";
 import Base from "../layouts/Base.astro";
+import { faq } from "../content/faq";
 import { shop } from "../content/shop";
 import { directionsUrl, oneLineAddress } from "../lib/hours";
 ---
@@ -37,10 +38,31 @@ import { directionsUrl, oneLineAddress } from "../lib/hours";
       <Placeholder description="The front of the shop from the street, so people recognize it" />
     </div>
   </section>
+
+  {
+    faq.length > 0 && (
+      <section class="section section-alt">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Before you come</p>
+            <h2>Good to know</h2>
+          </div>
+          <dl class="faq">
+            {faq.map((item) => (
+              <div>
+                <dt>{item.question}</dt>
+                <dd>{item.answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+    )
+  }
 </Base>
 
 <style>
-  h2 {
+  .split h2 {
     font-size: 1.6rem;
   }
 
@@ -58,5 +80,28 @@ import { directionsUrl, oneLineAddress } from "../lib/hours";
 
   .actions {
     margin-top: 24px;
+  }
+
+  .faq {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 56px;
+    margin: 0;
+  }
+
+  dt {
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  dd {
+    margin: 6px 0 0;
+  }
+
+  @media (max-width: 860px) {
+    .faq {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+    }
   }
 </style>

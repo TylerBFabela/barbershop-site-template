@@ -7,7 +7,7 @@ export const shop: Shop = {
   established: "1998",
   tagline: "Good haircuts at honest prices.",           // one short sentence, under 8 words
   intro:
-    "A neighborhood barbershop since 1998. Classic cuts, fades, beard trims and hot-towel shaves for men, women and kids.",
+    "A neighborhood barbershop since 1998. Classic cuts, fades, beard trims and hot-towel shaves, from first haircuts to longtime regulars.",
   phone: { display: "(925) 555-0142", tel: "+19255550142" },   // 555-0100 to 555-0199 are reserved for fiction
   address: {
     street: "123 Example Street",
@@ -26,12 +26,21 @@ export const shop: Shop = {
     sat: ["09:00", "17:00"],
     sun: ["10:00", "16:00"],
   },
+  // Days with different hours, like holidays. On those days "Open now" uses these hours instead,
+  // and they're listed under the usual hours. Each one hides itself once its date has passed.
+  holidays: [
+    { date: "2026-12-24", name: "Christmas Eve", hours: ["09:00", "14:00"] },
+    { date: "2026-12-25", name: "Christmas Day", hours: null },
+    { date: "2026-12-31", name: "New Year's Eve", hours: ["09:00", "15:00"] },
+    { date: "2027-01-01", name: "New Year's Day", hours: null },
+  ],
   facts: [
-    { icon: "walk", text: "Walk-ins welcome" },
+    { icon: "walk", text: "No appointment needed" },
+    { icon: "people", text: "All ages welcome" },
     { icon: "card", text: "Cash & cards" },
-    { icon: "people", text: "Kids & seniors" },
   ],
   payments: "Cash, Visa, Mastercard, Amex, Apple Pay",
+  paymentNote: "Tips are welcome in cash or on the card reader.",
   social: [
     { label: "Instagram", url: "https://www.instagram.com/" },
     { label: "Google reviews", url: "https://www.google.com/maps" },

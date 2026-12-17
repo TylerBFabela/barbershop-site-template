@@ -5,7 +5,13 @@ import Icon from "./Icon.astro";
 import { shop } from "../content/shop";
 import { daysOpenText } from "../lib/hours";
 ---
-<p class="open-status" data-open-status data-hours={JSON.stringify(shop.hours)} data-time-zone={shop.timeZone}>
+<p
+  class="open-status"
+  data-open-status
+  data-hours={JSON.stringify(shop.hours)}
+  data-holidays={JSON.stringify(shop.holidays ?? [])}
+  data-time-zone={shop.timeZone}
+>
   <Icon name="clock" />
   <span class="dot" aria-hidden="true"></span>
   <span class="status-text">{daysOpenText(shop.hours)}</span>

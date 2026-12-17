@@ -16,8 +16,16 @@ export function formatTime(time: string): string {
   return m === 0 ? `${hour} ${suffix}` : `${hour}:${String(m).padStart(2, "0")} ${suffix}`;
 }
 
-function formatDay(day: DayHours): string {
+// ["09:00", "19:00"] → "9 am – 7 pm", null → "Closed"
+export function formatDay(day: DayHours): string {
   return day ? `${formatTime(day[0])} – ${formatTime(day[1])}` : "Closed";
+}
+
+// "2026-12-24" → "Thu, Dec 24". Read as a plain calendar date, so no time zone can move it a day.
+export function formatDate(date: string): string {
+  const [year, month, day] = date.split("-").map(Number);
+  return new Intl.DateTimeFormat("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" })
+    .format(new Date(Date.UTC(year, month - 1, day)));
 }
 
 export interface HoursRow {

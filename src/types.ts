@@ -18,12 +18,20 @@ export interface Shop {
   address: { street: string; city: string; state: string; zip: string; parking?: string };
   timeZone: string;                  // the shop's time zone, so "Open now" is right for every visitor
   hours: Record<DayKey, DayHours>;
+  holidays?: SpecialDay[];           // days with different hours, like holidays; each hides itself once it's past
   facts: { icon: IconName; text: string }[];   // short facts in the strip under the banner
   payments: string;                  // shown in the footer and on the Services page
   paymentNote?: string;              // optional line under it on the Services page, like how tips work
   social: { label: string; url: string }[];
   about: { heading: string; paragraphs: string[] };
   notice?: Notice;                   // optional bar above the header; leave it out and there's no bar
+}
+
+// A day with different hours than usual, like a holiday. hours: null means closed all day.
+export interface SpecialDay {
+  date: string;                      // "YYYY-MM-DD"
+  name: string;                      // like "Christmas Day"
+  hours: DayHours;
 }
 
 // A short, temporary message shown in a thin bar at the top of every page.
@@ -50,6 +58,12 @@ export interface Barber {
   days?: string;                     // usual days, like "Monday to Friday". Leave it out if it changes week to week
   since?: string;                    // the year they started cutting hair, like "2009"
   languages?: string;                // like "English and Spanish"
+}
+
+// One question and answer for "Good to know" on the Hours & Location page
+export interface Question {
+  question: string;
+  answer: string;
 }
 
 // Until a real photo is added, every photo is a labeled placeholder that says what belongs there.
