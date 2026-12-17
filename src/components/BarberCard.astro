@@ -1,0 +1,31 @@
+---
+// One barber: photo, name and specialty. The About page also shows their usual days, start year and languages.
+import Placeholder from "./Placeholder.astro";
+import type { Barber } from "../types";
+
+interface Props {
+  barber: Barber;
+  compact?: boolean;   // true on the home page: a square photo, name and specialty only
+}
+
+const { barber, compact = false } = Astro.props;
+---
+<div class="barber">
+  <Placeholder description={`${barber.name} at work`} shape={compact ? "square" : "portrait"} />
+  <h3>{barber.name}</h3>
+  <p>{barber.specialty}</p>
+  {!compact && barber.days && <p class="muted">Usually here {barber.days}</p>}
+  {!compact && barber.since && <p class="muted">Cutting hair since {barber.since}</p>}
+  {!compact && barber.languages && <p class="muted">Speaks {barber.languages}</p>}
+</div>
+
+<style>
+  h3 {
+    font-size: 1.35rem;
+    margin: 16px 0 4px;
+  }
+
+  p {
+    margin: 0;
+  }
+</style>

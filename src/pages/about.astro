@@ -1,5 +1,6 @@
 ---
 // /about/ : the shop's story and the barbers.
+import BarberCard from "../components/BarberCard.astro";
 import PageHead from "../components/PageHead.astro";
 import Placeholder from "../components/Placeholder.astro";
 import Base from "../layouts/Base.astro";
@@ -29,13 +30,14 @@ import { team } from "../content/team";
           <ul class="team">
             {team.map((barber) => (
               <li>
-                <Placeholder description={`${barber.name} at work`} shape="portrait" />
-                <h3>{barber.name}</h3>
-                <p>{barber.specialty}</p>
-                <p class="muted">{barber.days}</p>
+                <BarberCard barber={barber} />
               </li>
             ))}
           </ul>
+          <p class="call-ahead">
+            Looking for someone in particular? Schedules change, so <a href={`tel:${shop.phone.tel}`}>call ahead</a> to
+            check they're in.
+          </p>
         </div>
       </section>
     )
@@ -56,13 +58,8 @@ import { team } from "../content/team";
     padding: 0;
   }
 
-  h3 {
-    font-size: 1.35rem;
-    margin: 16px 0 4px;
-  }
-
-  .team p {
-    margin: 0;
+  .call-ahead {
+    margin: 36px 0 0;
   }
 
   @media (max-width: 860px) {
