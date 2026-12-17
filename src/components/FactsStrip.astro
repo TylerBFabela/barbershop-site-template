@@ -29,8 +29,9 @@ import { shop } from "../content/shop";
     margin: 0 auto;
   }
 
+  /* Each fact takes the room its words need, so short ones don't wrap onto two lines */
   li {
-    flex: 1;
+    flex: 1 1 auto;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -45,7 +46,7 @@ import { shop } from "../content/shop";
 
   /* The open-now line is the longest, so it gets a wider column */
   .status {
-    flex: 1.6;
+    flex: 1.6 1 auto;
   }
 
   li > :global(svg) {
@@ -60,18 +61,15 @@ import { shop } from "../content/shop";
       flex-wrap: wrap;
     }
 
+    /* On phones, one fact per row */
     li {
-      flex: 1 1 50%;
+      flex: 1 1 100%;
       padding: 12px 0;
     }
 
     li + li {
       border-left: 0;
       padding-left: 0;
-    }
-
-    .status {
-      flex-basis: 100%;
     }
   }
 </style>
