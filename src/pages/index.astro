@@ -1,65 +1,108 @@
 ---
-// The home page: banner, quick facts, links to the other pages, then hours and address.
+// The home page: the banner and quick facts, then a little of each page with a link to the rest:
+// popular prices, recent work, the barbers, a link to reviews, and hours and location.
 import Banner from "../components/Banner.astro";
+import BarberCard from "../components/BarberCard.astro";
 import FactsStrip from "../components/FactsStrip.astro";
 import HoursTable from "../components/HoursTable.astro";
 import Icon from "../components/Icon.astro";
 import Placeholder from "../components/Placeholder.astro";
+import PriceList from "../components/PriceList.astro";
 import Base from "../layouts/Base.astro";
+import { galleryGroups } from "../content/gallery";
+import { serviceGroups } from "../content/services";
 import { shop } from "../content/shop";
+import { team } from "../content/team";
 import { daysOpenText, directionsUrl, oneLineAddress } from "../lib/hours";
 
-// Three cards that lead to the other pages. The whole card is one link.
-const cards = [
-  {
-    href: "/services/",
-    title: "Services & prices",
-    text: "Haircuts, fades, beard trims and hot-towel shaves, with every price listed.",
-    more: "See all prices",
-    photo: "A barber giving a haircut, seen from the side",
-  },
-  {
-    href: "/gallery/",
-    title: "Gallery",
-    text: "Recent cuts from our chairs.",
-    more: "See the gallery",
-    photo: "A fresh fade, close-up",
-  },
-  {
-    href: "/about/",
-    title: "About us",
-    text: "Meet the barbers and hear how the shop got started.",
-    more: "Meet the team",
-    photo: "The barbers together in front of their chairs",
-  },
-];
+// The services marked popular in services.ts
+const popular = serviceGroups.flatMap((group) => group.items).filter((item) => item.popular);
+
+// The first four photos in gallery.ts
+const recentPhotos = galleryGroups.flatMap((group) => group.photos).slice(0, 4);
+
+// The first social link in shop.ts whose label mentions reviews, like "Google reviews"
+const reviews = shop.social.find((link) => link.label.toLowerCase().includes("review"));
 ---
 <Base>
   <Banner />
   <FactsStrip />
 
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">At the shop</p>
-        <h2>Everything you need, in one visit</h2>
-      </div>
-      <div class="cards">
-        {
-          cards.map((card) => (
-            <a class="card" href={card.href}>
-              <Placeholder description={card.photo} decorative />
-              <div class="card-body">
-                <h3>{card.title}</h3>
-                <p>{card.text}</p>
-                <span class="more">{card.more} →</span>
-              </div>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
+  {
+    popular.length > 0 && (
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Prices</p>
+            <h2>Popular services</h2>
+          </div>
+          <PriceList group={{ title: "Popular services", items: popular }} showTitle={false} />
+          <p class="see-all">
+            <a class="more" href="/services/">See all prices →</a>
+          </p>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    recentPhotos.length > 0 && (
+      <section class="section section-alt">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Gallery</p>
+            <h2>Recent work</h2>
+          </div>
+          <ul class="photos">
+            {recentPhotos.map((photo) => (
+              <li>
+                <Placeholder description={photo.description} shape="square" />
+              </li>
+            ))}
+          </ul>
+          <p class="see-all">
+            <a class="more" href="/gallery/">See the gallery →</a>
+          </p>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    team.length > 0 && (
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">About us</p>
+            <h2>Meet the barbers</h2>
+          </div>
+          <ul class="team">
+            {team.map((barber) => (
+              <li>
+                <BarberCard barber={barber} compact />
+              </li>
+            ))}
+          </ul>
+          <p class="see-all">
+            <a class="more" href="/about/">More about the shop →</a>
+          </p>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    reviews && (
+      <section class="section reviews">
+        <div class="wrap">
+          <div class="callout">
+            <p>See what customers say about us.</p>
+            <a class="btn btn-primary" href={reviews.url}>Read our {reviews.label}</a>
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   <section class="section section-alt">
     <div class="wrap split">
@@ -79,43 +122,35 @@ const cards = [
 </Base>
 
 <style>
-  .cards {
+  .photos,
+  .team {
     display: grid;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .photos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .team {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+    gap: 28px;
   }
 
-  .card {
-    display: block;
-    text-decoration: none;
-    background: var(--page);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
+  .see-all {
+    margin: 28px 0 0;
   }
 
-  .card :global(.placeholder) {
-    border-radius: 0;
+  /* The reviews box sits right under the barbers, so it doesn't need a full section's space above it */
+  .reviews {
+    padding-top: 0;
   }
 
-  .card-body {
-    padding: 20px 22px 22px;
-  }
-
-  h3 {
-    font-size: 1.35rem;
-    margin-bottom: 6px;
-  }
-
-  .card-body p {
-    margin: 0 0 12px;
-    color: var(--muted);
-  }
-
-  /* The whole card is a link, so it's allowed to react when the mouse is over it */
-  .card:hover .more {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  .reviews .callout {
+    margin-top: 0;
   }
 
   address {
@@ -127,8 +162,18 @@ const cards = [
   }
 
   @media (max-width: 860px) {
-    .cards {
-      grid-template-columns: minmax(0, 1fr);
+    .photos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .photos :global(.text) {
+      font-size: 0.85rem;
+    }
+
+    .team {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 14px;
     }
   }
 </style>

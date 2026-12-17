@@ -45,6 +45,7 @@ export interface Service {
   name: string;
   price: string;
   note?: string;
+  popular?: boolean;                 // true also shows it on the home page; pick about four
 }
 
 export interface ServiceGroup {
